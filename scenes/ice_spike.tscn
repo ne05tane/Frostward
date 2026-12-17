@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dalixmixc6afy"]
+
+[ext_resource type="Script" uid="uid://vgby0mgmmqps" path="res://scripts/ice_spike.gd" id="1_ljugv"]
+[ext_resource type="Texture2D" uid="uid://dvepydp22c558" path="res://assets/images/IceSpike/floating_ice_spike.png" id="1_sq37h"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ljugv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sq37h")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bfsr4"]
+size = Vector2(32, 32)
+
+[node name="IceSpike" type="Area2D" unique_id=546013120]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("1_ljugv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1673081462]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_ljugv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2033400164]
+shape = SubResource("RectangleShape2D_bfsr4")
+
+[node name="Timer" type="Timer" parent="." unique_id=1412811551]
+wait_time = 0.5
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
