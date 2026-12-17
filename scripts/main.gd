@@ -18,6 +18,6 @@ func _setup_level() -> void:
 			
 #SIGNAL HANDLERS
 func _on_player_died(body):
-	print(body)
+	body.die()
 	print("Player killed") 
 	

@@ -3,9 +3,13 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -850.0
+var alive = true
 
 
 func _physics_process(delta: float) -> void:
+	
+	if !alive:
+		return
 	
 	# Add animation
 	if velocity.x > 1 or velocity.x < -1:
@@ -36,4 +40,6 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.flip_h = false
 	elif direction == -1.0:
 		animated_sprite_2d.flip_h = true 
-	
+		
+func die() -> void:
+	alive = false
