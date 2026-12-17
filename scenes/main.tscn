@@ -4,6 +4,20 @@
 [ext_resource type="PackedScene" uid="uid://b4u31fcrjbaga" path="res://scenes/levels/level1.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://dkv373o50g4iw" path="res://scenes/Player.tscn" id="2_sugp2"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(0.73035336, 0.9455733, 0.9684884, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.7411765)
+shadow_size = 5
+
 [node name="Main" type="Node2D" unique_id=311071647]
 script = ExtResource("1_sugp2")
 
@@ -11,3 +25,23 @@ script = ExtResource("1_sugp2")
 
 [node name="Player" parent="." unique_id=1485718665 instance=ExtResource("2_sugp2")]
 position = Vector2(83.00001, 192.00002)
+
+[node name="HeadsUp" type="CanvasLayer" parent="." unique_id=1400344803]
+
+[node name="ScorePanel" type="Panel" parent="HeadsUp" unique_id=520412641]
+texture_filter = 1
+offset_left = 1108.0
+offset_top = 3.0
+offset_right = 1248.0
+offset_bottom = 43.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
+
+[node name="ScoreLabel" type="Label" parent="HeadsUp/ScorePanel" unique_id=1961385464]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 2.0
+offset_right = 120.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.011148959, 0.3164461, 0.5599324, 1)
+theme_override_font_sizes/font_size = 25
+text = "SCORE: 0"

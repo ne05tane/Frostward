@@ -3,7 +3,7 @@ extends Area2D
 
 
 signal player_died
-const SPEED = 70.0
+const SPEED = 50.0
 var direction = -1.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
