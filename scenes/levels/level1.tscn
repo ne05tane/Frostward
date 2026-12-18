@@ -1,12 +1,14 @@
 [gd_scene format=4 uid="uid://b4u31fcrjbaga"]
 
 [ext_resource type="Texture2D" uid="uid://b1di8ae5iborb" path="res://assets/images/Tilemap/ice_block.png" id="1_bfxgj"]
-[ext_resource type="Texture2D" uid="uid://cw76emnbpc8o" path="res://assets/images/background/free_snowy_mountains_background.png" id="1_dywbp"]
 [ext_resource type="Texture2D" uid="uid://c68j0s6udbuyd" path="res://assets/images/Tilemap/ice_diagonal_block.png" id="2_dywbp"]
 [ext_resource type="Texture2D" uid="uid://cbdx7n0qfjb5o" path="res://assets/images/Tilemap/pile_of_snow.png" id="3_1seuy"]
 [ext_resource type="Texture2D" uid="uid://dkmpw6qslnqp3" path="res://assets/images/Tilemap/snowy_rock_platform.png" id="4_2r1tl"]
 [ext_resource type="PackedScene" uid="uid://dalixmixc6afy" path="res://scenes/ice_spike.tscn" id="6_1seuy"]
 [ext_resource type="PackedScene" uid="uid://do5f4lbpcjiq4" path="res://scenes/coin.tscn" id="7_2r1tl"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1seuy"]
+load_path = "res://.godot/imported/free_snowy_mountains_background.png-27cea1dd1fc00bf68a2c5e2fd46ae900.ctex"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8a7m2"]
 texture = ExtResource("1_bfxgj")
@@ -257,6 +259,9 @@ sources/2 = SubResource("TileSetAtlasSource_plydf")
 sources/3 = SubResource("TileSetAtlasSource_5ntmo")
 sources/4 = SubResource("TileSetAtlasSource_nkeig")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1seuy"]
+size = Vector2(30.25, 47.25)
+
 [node name="LevelRoot" type="Node2D" unique_id=1613789509]
 scale = Vector2(2, 2)
 
@@ -264,7 +269,7 @@ scale = Vector2(2, 2)
 offset_right = 960.0
 offset_bottom = 540.0
 scale = Vector2(0.65, 0.65)
-texture = ExtResource("1_dywbp")
+texture = SubResource("CompressedTexture2D_1seuy")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=500638848]
 scale = Vector2(0.6, 0.6)
@@ -304,3 +309,11 @@ position = Vector2(153, 267.5)
 
 [node name="Coin8" parent="coins" unique_id=1219328770 instance=ExtResource("7_2r1tl")]
 position = Vector2(96.5, 286.5)
+
+[node name="Exit" type="Area2D" parent="." unique_id=960396076]
+position = Vector2(629, 314.5)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=150848993]
+position = Vector2(8.625, 7.625)
+shape = SubResource("RectangleShape2D_1seuy")
