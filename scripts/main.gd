@@ -23,6 +23,8 @@ func _load_level(level_number: int) -> void:
 	current_level_root = load(level_path).instantiate()
 	add_child(current_level_root)
 	current_level_root.name = "LevelRoot" 
+	move_child(get_node("Player"), -1)
+	get_node("Player").can_move = true
 	_setup_level(current_level_root)
 	
 
@@ -51,7 +53,7 @@ func _on_exit_body_entered(body: Node2D) -> void:
 		level += 1
 		body.can_move = false
 		print(level)
-		_load_level(level)
+		call_deferred("_load_level", (level)) 
 	
 	
 func _on_player_died(body):
