@@ -317,3 +317,6 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=150848993]
 position = Vector2(8.625, 7.625)
 shape = SubResource("RectangleShape2D_1seuy")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=4757061]
+position = Vector2(15.5, 338)

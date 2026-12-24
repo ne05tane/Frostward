@@ -1,67 +1,91 @@
 extends Node2D
-@onready var score_label: Label = $HeadsUp/ScorePanel/ScoreLabel
 
+@onready var score_label: Label = $HeadsUp/ScorePanel/ScoreLabel
+@onready var player: Node2D = $Player
+
+@export var start_position: Vector2 = Vector2.ZERO
 
 var level: int = 1
 var score: int = 0
 var current_level_root: Node = null
+var loading_level: bool = false
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	current_level_root = get_node("LevelRoot")
-	_load_level(level)
+	current_level_root = get_node_or_null("LevelRoot")
+	_load_level.call_deferred(level)
 
-#Level Management :-
 
 func _load_level(level_number: int) -> void:
+	loading_level = true
+
 	if current_level_root:
+		current_level_root.name = "OldLevelRoot"
 		current_level_root.queue_free()
-		
-	#Changing Levels
-	var level_path = "res://scenes/levels/level%s.tscn" % level_number
+
+	var level_path := "res://scenes/levels/level%s.tscn" % level_number
 	current_level_root = load(level_path).instantiate()
+	current_level_root.name = "LevelRoot"
 	add_child(current_level_root)
-	current_level_root.name = "LevelRoot" 
-	move_child(get_node("Player"), -1)
-	get_node("Player").can_move = true
+
+	_move_player_to_start(current_level_root)
+
+	move_child(player, -1)
+	player.can_move = true
 	_setup_level(current_level_root)
-	
+
+	await get_tree().physics_frame
+	loading_level = false
+
+
+func _move_player_to_start(level_root: Node) -> void:
+	var start_node := level_root.get_node_or_null("SpawnPoint")
+	if start_node == null:
+		start_node = level_root.get_node_or_null("StartPoint")
+
+	if start_node is Node2D:
+		player.global_position = start_node.global_position
+	else:
+		player.global_position = start_position
+
+	if "velocity" in player:
+		player.velocity = Vector2.ZERO
+
 
 func _setup_level(level_root: Node) -> void:
-	
-	var exit = level_root.get_node_or_null("Exit")
+	var exit := level_root.get_node_or_null("Exit")
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
-	
-	
-	var Coin = level_root.get_node_or_null("coins")   #connect coins
-	if Coin:
-		for c in Coin.get_children():
+
+	var coins := level_root.get_node_or_null("coins")
+	if coins:
+		for c in coins.get_children():
 			c.collected.connect(increase_score)
-	
-	
-	var obstacles = level_root.get_node_or_null("obstacles")   #connect obstacles
+
+	var obstacles := level_root.get_node_or_null("obstacles")
 	if obstacles:
 		for obs in obstacles.get_children():
 			obs.player_died.connect(_on_player_died)
-			
-#SIGNAL HANDLERS
+
 
 func _on_exit_body_entered(body: Node2D) -> void:
+	if loading_level:
+		return
 	if body.name == "Player":
-		level += 1
-		body.can_move = false
-		print(level)
-		call_deferred("_load_level", (level)) 
-	
-	
-func _on_player_died(body):
-	body.die()
-	print("Player killed") 
-	
-func increase_score()-> void:
+		loading_level = true
+		level = 2
+		player.can_move = false
+		_load_level.call_deferred(level)
+
+
+func _on_player_died(body: Node = null) -> void:
+	if body and body.has_method("die"):
+		body.die()
+	elif player.has_method("die"):
+		player.die()
+	print("Player killed")
+
+
+func increase_score() -> void:
 	score += 1
 	score_label.text = "SCORE: %s" % score
-	
-	

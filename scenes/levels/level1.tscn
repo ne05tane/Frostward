@@ -311,7 +311,7 @@ position = Vector2(153, 267.5)
 position = Vector2(96.5, 286.5)
 
 [node name="Exit" type="Area2D" parent="." unique_id=960396076]
-position = Vector2(629, 314.5)
+position = Vector2(620, 320)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=150848993]
