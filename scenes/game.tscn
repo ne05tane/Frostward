@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://d0djcwf4m3lxk"]
+
+[ext_resource type="Script" uid="uid://sxijtpv160bo" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://b4u31fcrjbaga" path="res://scenes/levels/level1.tscn" id="2_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dkv373o50g4iw" path="res://scenes/Player.tscn" id="3_iywne"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(0.73035336, 0.9455733, 0.9684884, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.7411765)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.65238744, 0.82575005, 0.99311846, 1)
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbgi4"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tefeu"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6xl0"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="Game" type="Node2D" unique_id=311071647]
+script = ExtResource("1_lnu2h")
+
+[node name="LevelRoot" parent="." unique_id=1613789509 instance=ExtResource("2_lbhrr")]
+
+[node name="Player" parent="." unique_id=1485718665 instance=ExtResource("3_iywne")]
+position = Vector2(83.00001, 192.00002)
+
+[node name="HeadsUp" type="CanvasLayer" parent="." unique_id=1400344803]
+
+[node name="ScorePanel" type="Panel" parent="HeadsUp" unique_id=520412641]
+texture_filter = 1
+offset_left = 1073.0
+offset_top = 2.0
+offset_right = 1213.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
+
+[node name="ScoreLabel" type="Label" parent="HeadsUp/ScorePanel" unique_id=1961385464]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 3.0
+offset_right = 124.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.011148959, 0.3164461, 0.5599324, 1)
+theme_override_font_sizes/font_size = 25
+text = "SCORE: 0"
+
+[node name="Menu" type="CanvasLayer" parent="." unique_id=1609502649]
+layer = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="Menu" unique_id=1645502277]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -50.0
+offset_right = 125.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jyhfs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/PanelContainer" unique_id=565443264]
+layout_mode = 2
+
+[node name="Continue" type="Button" parent="Menu/PanelContainer/VBoxContainer" unique_id=1415264115]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19088963, 0.3807594, 0.62381226, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_tbgi4")
+text = "Continue
+"
+
+[node name="Restart" type="Button" parent="Menu/PanelContainer/VBoxContainer" unique_id=1612826540]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19215687, 0.38039216, 0.62352943, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_tefeu")
+text = "Restart
+"
+
+[node name="Exit" type="Button" parent="Menu/PanelContainer/VBoxContainer" unique_id=577234746]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19215687, 0.38039216, 0.62352943, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_o6xl0")
+text = "Exit
+"
+
+[connection signal="pressed" from="Menu/PanelContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Menu/PanelContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Menu/PanelContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

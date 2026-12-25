@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Frostward"
-run/main_scene="uid://d0djcwf4m3lxk"
+run/main_scene="uid://bl83mwpostspf"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 

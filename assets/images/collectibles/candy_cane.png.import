@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://o6iq65ddoxs8"
-path="res://.godot/imported/coin.png-bd416dbe3a40d6747c753f0b911fcf41.ctex"
+uid="uid://cghy6ixj38n50"
+path="res://.godot/imported/candy_cane.png-39c49cf2b8cd501e69f52dba6bdd35a4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/collectibles/coin.png"
-dest_files=["res://.godot/imported/coin.png-bd416dbe3a40d6747c753f0b911fcf41.ctex"]
+source_file="res://assets/images/collectibles/candy_cane.png"
+dest_files=["res://.godot/imported/candy_cane.png-39c49cf2b8cd501e69f52dba6bdd35a4.ctex"]
 
 [params]
 

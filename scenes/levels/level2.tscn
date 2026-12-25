@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cbdx7n0qfjb5o" path="res://assets/images/Tilemap/pile_of_snow.png" id="3_k0mew"]
 [ext_resource type="Texture2D" uid="uid://dkmpw6qslnqp3" path="res://assets/images/Tilemap/snowy_rock_platform.png" id="4_b0vvs"]
 [ext_resource type="PackedScene" uid="uid://dalixmixc6afy" path="res://scenes/ice_spike.tscn" id="5_oyk6k"]
-[ext_resource type="PackedScene" uid="uid://do5f4lbpcjiq4" path="res://scenes/coin.tscn" id="6_gycjm"]
+[ext_resource type="PackedScene" uid="uid://do5f4lbpcjiq4" path="res://scenes/candy_cane.tscn" id="6_gycjm"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1seuy"]
 load_path = "res://.godot/imported/free_snowy_mountains_background.png-27cea1dd1fc00bf68a2c5e2fd46ae900.ctex"
