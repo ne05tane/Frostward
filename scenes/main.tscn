@@ -47,7 +47,6 @@ theme_override_font_sizes/font_size = 25
 text = "SCORE: 0"
 
 [node name="Menu" type="CanvasLayer" parent="." unique_id=1609502649]
-process_mode = 2
 layer = 10
 
 [node name="PanelContainer" type="PanelContainer" parent="Menu" unique_id=1645502277]

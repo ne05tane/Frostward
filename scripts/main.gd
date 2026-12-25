@@ -28,12 +28,10 @@ func _toggle_menu() -> void:
 
 func _open_menu() -> void:
 	menu.show()
-	get_tree().paused = true
 	player.can_move = false
 	
 func _close_menu() -> void:
 	menu.hide()
-	get_tree().paused = false
 	player.can_move = true
 	
 func _load_level(level_number: int) -> void:
