@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var score_label: Label = $HeadsUp/ScorePanel/ScoreLabel
 @onready var player: Node2D = $Player
+@onready var popup = $Window
 
 @export var start_position: Vector2 = Vector2.ZERO
 
@@ -12,8 +13,12 @@ var loading_level: bool = false
 
 
 func _ready() -> void:
+	popup.show()
 	current_level_root = get_node_or_null("LevelRoot")
 	_load_level.call_deferred(level)
+
+func _on_window_close_requested() -> void:
+	popup.hide()
 
 
 func _load_level(level_number: int) -> void:
