@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var score_label: Label = $HeadsUp/ScorePanel/ScoreLabel
 @onready var player: Node2D = $Player
-@onready var popup = $Window
+@onready var menu = $Menu
 
 @export var start_position: Vector2 = Vector2.ZERO
 
@@ -13,19 +13,33 @@ var loading_level: bool = false
 
 
 func _ready() -> void:
-	popup.show()
 	current_level_root = get_node_or_null("LevelRoot")
 	_load_level.call_deferred(level)
 
-func _on_window_close_requested() -> void:
-	popup.hide()
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_toggle_menu()
 
+func _toggle_menu() -> void:
+	if menu.visible:
+		_close_menu()
+	else:
+		_open_menu()
 
+func _open_menu() -> void:
+	menu.show()
+	get_tree().paused = true
+	player.can_move = false
+	
+func _close_menu() -> void:
+	menu.hide()
+	get_tree().paused = false
+	player.can_move = true
+	
 func _load_level(level_number: int) -> void:
 	loading_level = true
 
 	if current_level_root:
-		current_level_root.name = "OldLevelRoot"
 		current_level_root.queue_free()
 
 	var level_path := "res://scenes/levels/level%s.tscn" % level_number
@@ -34,8 +48,8 @@ func _load_level(level_number: int) -> void:
 	add_child(current_level_root)
 
 	_move_player_to_start(current_level_root)
-
 	move_child(player, -1)
+
 	player.can_move = true
 	_setup_level(current_level_root)
 
@@ -88,9 +102,25 @@ func _on_player_died(body: Node = null) -> void:
 		body.die()
 	elif player.has_method("die"):
 		player.die()
-	print("Player killed")
+	_open_menu()
 
 
 func increase_score() -> void:
 	score += 1
 	score_label.text = "SCORE: %s" % score
+
+
+func _on_restart_pressed() -> void:
+	_close_menu()
+	level = 1
+	score = 0
+	score_label.text = "SCORE:0"
+	_load_level.call_deferred(level)
+
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_continue_pressed() -> void:
+	_close_menu()
