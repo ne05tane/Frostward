@@ -51,24 +51,25 @@ position = Vector2(83.00001, 192.00002)
 
 [node name="ScorePanel" type="Panel" parent="HeadsUp" unique_id=520412641]
 texture_filter = 1
-offset_left = 1073.0
-offset_top = 2.0
-offset_right = 1213.0
-offset_bottom = 42.0
+offset_left = 550.0
+offset_top = 1.0
+offset_right = 690.0
+offset_bottom = 41.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
 
 [node name="ScoreLabel" type="Label" parent="HeadsUp/ScorePanel" unique_id=1961385464]
 layout_mode = 0
-offset_left = 17.0
-offset_top = 3.0
-offset_right = 124.0
-offset_bottom = 38.0
+offset_left = 19.0
+offset_top = 1.0
+offset_right = 126.0
+offset_bottom = 36.0
 theme_override_colors/font_color = Color(0.011148959, 0.3164461, 0.5599324, 1)
 theme_override_font_sizes/font_size = 25
 text = "SCORE: 0"
 
 [node name="Menu" type="CanvasLayer" parent="." unique_id=1609502649]
 layer = 10
+visible = false
 
 [node name="PanelContainer" type="PanelContainer" parent="Menu" unique_id=1645502277]
 anchors_preset = 8

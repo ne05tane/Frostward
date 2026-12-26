@@ -74,9 +74,9 @@ func _setup_level(level_root: Node) -> void:
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
 
-	var coins := level_root.get_node_or_null("coins")
-	if coins:
-		for c in coins.get_children():
+	var candies := level_root.get_node_or_null("candy_cane")
+	if candies:
+		for c in candies.get_children():
 			c.collected.connect(increase_score)
 
 	var obstacles := level_root.get_node_or_null("obstacles")

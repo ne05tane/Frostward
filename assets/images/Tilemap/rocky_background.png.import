@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cc8l75kqr0vvm"
-path="res://.godot/imported/ice_spike_block.png-354e566bd01a5eb988cfcc30d0e180bb.ctex"
+uid="uid://b7sxx0jblq14k"
+path="res://.godot/imported/rocky_background.png-63fff07fb925f5508d37193f9efe0e5a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/ice_spike_block.png"
-dest_files=["res://.godot/imported/ice_spike_block.png-354e566bd01a5eb988cfcc30d0e180bb.ctex"]
+source_file="res://assets/images/Tilemap/rocky_background.png"
+dest_files=["res://.godot/imported/rocky_background.png-63fff07fb925f5508d37193f9efe0e5a.ctex"]
 
 [params]
 
