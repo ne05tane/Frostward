@@ -7,7 +7,7 @@ extends Node2D
 
 var level: int = 1
 var score: int = 0
-var portal_sprite: Area2D = null
+var portal_sprite: AnimatedSprite2D = null
 var current_level_root: Node = null
 var loading_level: bool = false
 
@@ -75,7 +75,8 @@ func _setup_level(level_root: Node) -> void:
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
 		exit.monitoring = false
-		portal_sprite = exit.get_node_or_null("Area2D")
+		portal_sprite = exit.get_node_or_null("Portal")
+		print("portal_sprite:", portal_sprite)
 		if portal_sprite:
 			portal_sprite.visible = false
 
@@ -90,6 +91,7 @@ func _setup_level(level_root: Node) -> void:
 			obs.player_died.connect(_on_player_died)
 	
 	var carrot := level_root.get_node_or_null("key/Carrot")
+	print("carrot", carrot)
 	if carrot:
 		carrot.collected.connect(_on_carrot_collected)
 	
@@ -132,6 +134,9 @@ func _on_restart_pressed() -> void:
 	level = 1
 	score = 0
 	score_label.text = "SCORE:0"
+	player.alive = true
+	player.can_move = true
+	player.velocity = Vector2.ZERO
 	_load_level.call_deferred(level)
 
 
