@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://h6frw8611o6y"]
+
+[ext_resource type="Texture2D" uid="uid://d06l21hrbelex" path="res://assets/images/collectibles/carrot.png" id="1_btq7l"]
+[ext_resource type="Script" uid="uid://c1ttmumc4x336" path="res://scripts/carrot.gd" id="1_elckd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_elckd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_btq7l")
+}],
+"loop": true,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_btq7l"]
+size = Vector2(217, 313)
+
+[node name="Carrot" type="Area2D" unique_id=926378711]
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_elckd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849666884]
+sprite_frames = SubResource("SpriteFrames_elckd")
+autoplay = "default"
+frame_progress = 0.42250836
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=595779684]
+position = Vector2(5.5, -17.5)
+shape = SubResource("RectangleShape2D_btq7l")

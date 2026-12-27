@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://b7sxx0jblq14k" path="res://assets/images/Tilemap/rocky_background.png" id="8_nkeig"]
 [ext_resource type="Texture2D" uid="uid://dxi64jhluc2wf" path="res://assets/images/decor/snow_man.png" id="10_nfihu"]
 [ext_resource type="Texture2D" uid="uid://btr2tcte278vp" path="res://assets/images/entrance_portal.png" id="11_nfihu"]
-[ext_resource type="Script" uid="uid://c1ttmumc4x336" path="res://scripts/carrot.gd" id="13_lgguw"]
+[ext_resource type="PackedScene" uid="uid://h6frw8611o6y" path="res://scenes/carrot.tscn" id="13_lgguw"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1seuy"]
 load_path = "res://.godot/imported/free_snowy_mountains_background.png-27cea1dd1fc00bf68a2c5e2fd46ae900.ctex"
@@ -767,5 +767,5 @@ tile_set = SubResource("TileSet_1xax6")
 
 [node name="key" type="Node2D" parent="." unique_id=2108549699]
 
-[node name="Carrot" type="Area2D" parent="key" unique_id=1101739612]
-script = ExtResource("13_lgguw")
+[node name="Carrot" parent="key" unique_id=926378711 instance=ExtResource("13_lgguw")]
+position = Vector2(625.00006, 76.49999)
