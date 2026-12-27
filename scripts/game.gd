@@ -3,11 +3,11 @@ extends Node2D
 @onready var score_label: Label = $HeadsUp/ScorePanel/ScoreLabel
 @onready var player: Node2D = $Player
 @onready var menu = $Menu
-
 @export var start_position: Vector2 = Vector2.ZERO
 
 var level: int = 1
 var score: int = 0
+var portal_sprite: Area2D = null
 var current_level_root: Node = null
 var loading_level: bool = false
 
@@ -70,9 +70,14 @@ func _move_player_to_start(level_root: Node) -> void:
 
 
 func _setup_level(level_root: Node) -> void:
+	
 	var exit := level_root.get_node_or_null("Exit")
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
+		exit.monitoring = false
+		portal_sprite = exit.get_node_or_null("Area2D")
+		if portal_sprite:
+			portal_sprite.visible = false
 
 	var candies := level_root.get_node_or_null("candy_cane")
 	if candies:
@@ -83,6 +88,20 @@ func _setup_level(level_root: Node) -> void:
 	if obstacles:
 		for obs in obstacles.get_children():
 			obs.player_died.connect(_on_player_died)
+	
+	var carrot := level_root.get_node_or_null("key/Carrot")
+	if carrot:
+		carrot.collected.connect(_on_carrot_collected)
+	
+	
+func _on_carrot_collected() -> void:
+	if portal_sprite: 
+		portal_sprite.visible = true
+	var exit := current_level_root.get_node_or_null("Exit")
+	if exit:
+		exit.monitoring = true
+			
+	
 
 
 func _on_exit_body_entered(body: Node2D) -> void:
